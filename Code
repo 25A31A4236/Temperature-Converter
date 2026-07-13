@@ -1,0 +1,85 @@
+#include <iostream>
+#include <limits>
+
+using namespace std;
+
+double celsiusToFahrenheit(double c) { return (c * 9.0 / 5.0) + 32.0; }
+double celsiusToKelvin(double c) { return c + 273.15; }
+double fahrenheitToCelsius(double f) { return (f - 32.0) * 5.0 / 9.0; }
+double kelvinToCelsius(double k) { return k - 273.15; }
+
+double getValidTemperature() {
+    double temp;
+    while (true) {
+        cout << "Enter temperature value: ";
+        if (cin >> temp) {
+            return temp;
+        }
+        cout << "Invalid input. Please enter a valid number.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
+
+int main() {
+    int choice;
+    double inputTemp, outputTemp;
+
+    while (true) {
+        cout << "\n=== Temperature Converter ===\n";
+        cout << "1. Celsius to Fahrenheit & Kelvin\n";
+        cout << "2. Fahrenheit to Celsius & Kelvin\n";
+        cout << "3. Kelvin to Celsius & Fahrenheit\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice (1-4): ";
+        
+        if (!(cin >> choice)) {
+            cout << "Invalid selection. Please enter a number.\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+
+        if (choice == 4) {
+            cout << "Exiting program. Goodbye!\n";
+            break;
+        }
+
+        if (choice < 1 || choice > 4) {
+            cout << "Invalid option. Please choose between 1 and 4.\n";
+            continue;
+        }
+
+        inputTemp = getValidTemperature();
+
+        // Perform conversions and enforce physical absolute zero limits
+        if (choice == 1) {
+            if (inputTemp < -273.15) {
+                cout << "Error: Temperature cannot be below Absolute Zero (-273.15°C).\n";
+                continue;
+            }
+            cout << inputTemp << " °C = " << celsiusToFahrenheit(inputTemp) << " °F\n";
+            cout << inputTemp << " °C = " << celsiusToKelvin(inputTemp) << " K\n";
+        } 
+        else if (choice == 2) {
+            if (inputTemp < -459.67) {
+                cout << "Error: Temperature cannot be below Absolute Zero (-459.67°F).\n";
+                continue;
+            }
+            double c = fahrenheitToCelsius(inputTemp);
+            cout << inputTemp << " °F = " << c << " °C\n";
+            cout << inputTemp << " °F = " << celsiusToKelvin(c) << " K\n";
+        } 
+        else if (choice == 3) {
+            if (inputTemp < 0.0) {
+                cout << "Error: Temperature cannot be below Absolute Zero (0K).\n";
+                continue;
+            }
+            double c = kelvinToCelsius(inputTemp);
+            cout << inputTemp << " K = " << c << " °C\n";
+            cout << inputTemp << " K = " << celsiusToFahrenheit(c) << " °F\n";
+        }
+    }
+
+    return 0;
+}
